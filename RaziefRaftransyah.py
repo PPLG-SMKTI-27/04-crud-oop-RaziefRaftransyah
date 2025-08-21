@@ -1,4 +1,4 @@
-class Books:
+class Buku:
     def __init__(self, isbn, judul, pengarang, jumlah, terpinjam=0):
         self.isbn = isbn
         self.judul = judul
@@ -20,11 +20,12 @@ class Records:
     def __str__(self):
         return f"ISBN: {self.isbn}, Status: {self.status}, Tanggal Pinjam: {self.tanggal_pinjam}, Tanggal Kembali: {self.tanggal_kembali}"
 
+
 books = [
-    Books("9786237121144", "Kumpulan Solusi Pemrograman Python", "Budi Raharjo", 6, 0),
-    Books("9786231800718", "Dasar-Dasar Pengembangan Perangkat Lunak dan Gim Vol. 2", "Okta Purnawirawan", 15, 0),
-    Books("9786026163905", "Analisis dan Perancangan Sistem Informasi", "Adi Sulistyo Nugroho", 2, 1),
-    Books("9786022912828", "Animal Farm", "George Orwell", 4, 0)
+    Buku("9786237121144", "Kumpulan Solusi Pemrograman Python", "Budi Raharjo", 6, 0),
+    Buku("9786231800718", "Dasar-Dasar Pengembangan Perangkat Lunak dan Gim Vol. 2", "Okta Purnawirawan", 15, 0),
+    Buku("9786026163905", "Analisis dan Perancangan Sistem Informasi", "Adi Sulistyo Nugroho", 2, 1),
+    Buku("9786022912828", "Animal Farm", "George Orwell", 4, 0)
 ]
 
 
@@ -112,19 +113,23 @@ def pengembalian():
     isbn_kembali = input("Masukan ISBN buku yang ingin dikembalikan: ")
     tanggal_kembali = input("Masukan tanggal kembali (YYYY-MM-DD): ")
     
-    
+
     for record in records:
         if record.isbn == isbn_kembali and record.status == "Belum":
+
             for book in books:
                 if book.isbn == isbn_kembali:
                     book.terpinjam -= 1
                     break
+            
+          
             record.status = "Selesai"
             record.tanggal_kembali = tanggal_kembali
             print("Pengembalian berhasil!")
             return
     
     print("Record peminjaman tidak ditemukan!")
+
 
 status = True
 while status:
